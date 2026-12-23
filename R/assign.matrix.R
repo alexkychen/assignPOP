@@ -26,8 +26,8 @@ assign.matrix <- function(dir=NULL, train.loci="all", train.inds="all", k.fold="
   if(grepl("K", fileName_vec[1])){ #check if it is from kfold results
     cvmethod <- "K fold"
     #Grap selected train.loci & kfold files
-    if(!train.loci=="all"){
-      if(!k.fold=="all"){
+    if(!"all" %in% train.loci){
+      if(!"all" %in% k.fold){
         #when train.loci!="all" & k.fold!="all"
         for(i in 1:noFiles){
           oneFileName <- unlist(strsplit(fileName_vec[i], split="_"))
@@ -47,7 +47,7 @@ assign.matrix <- function(dir=NULL, train.loci="all", train.inds="all", k.fold="
         }
       }
     }else{ #when train.loci="all"
-      if(!k.fold=="all"){
+      if(!"all" %in% k.fold){
         #when train.loci=="all" & k.fold!="all"
         for(i in 1:noFiles){
           oneFileName <- unlist(strsplit(fileName_vec[i], split="_"))
@@ -65,8 +65,8 @@ assign.matrix <- function(dir=NULL, train.loci="all", train.inds="all", k.fold="
   }else{ #else it is from MC results
     cvmethod <- "Monte-Carlo"
     #Grap selected train.loci & train.inds files
-    if(!train.inds=="all"){
-      if(!train.loci=="all"){
+    if(!"all" %in% train.inds){
+      if(!"all" %in% train.loci){
         #when train.inds & train.loci != "all"
         for(i in 1:noFiles){
           oneFileName <- unlist(strsplit(fileName_vec[i], split="_"))
@@ -86,7 +86,7 @@ assign.matrix <- function(dir=NULL, train.loci="all", train.inds="all", k.fold="
         }
       }
     }else{ #train.inds == "all"
-      if(!train.loci=="all"){
+      if(!"all" %in% train.loci){
         #when train.inds=="all"&train.loci!="all"
         for(i in 1:noFiles){
           oneFileName <- unlist(strsplit(fileName_vec[i], split="_"))
